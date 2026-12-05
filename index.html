@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хвостик — зоомагазин</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly neighbourhood pet shop, warm and cheerful, easy to order from
+   IDEA: a shop sign + price tags — the page behaves like a bright storefront window
+   PICTURE: layered sunny scene with a big dog, a cat and a bowl of food on a counter
+   COLOUR and TYPE: sun yellow field, deep blue ink, coral accent; Nunito 900 / Nunito
+   LAYOUT: full-width bands: hero scene, catalog with filters + order basket, delivery, contacts */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#121a33);--sun:light-dark(#ffc93c,#e0a91f);--ink:light-dark(#1d2b53,#f3f1ea);--soft:light-dark(#fff3cf,#1b2547);--card:light-dark(#ffffff,#1a2344);--line:light-dark(#efe4c4,#2c3762);--coral:#ff5a5f;--blue:light-dark(#1d2b53,#0b1129);--mute:light-dark(#5b6584,#aab1c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--blue);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:#1d2b53}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;color:#1d2b53;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:#1d2b53;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px}
+nav .links a:hover{background:#ffffff66}
+.cartbtn{background:#1d2b53;color:#fff;min-height:44px;padding:0 16px;font-size:15px}
+.cartbtn b{background:var(--coral);border-radius:999px;padding:0 8px;font-size:13px}
+@media(max-width:600px){nav .links{display:none}}
+</style>
+<div class="demo">Демо-сайт вигаданого магазину · зроблено як приклад роботи</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="18" r="7" fill="#1d2b53"/><circle cx="7" cy="10" r="3.4" fill="#1d2b53"/><circle cx="13" cy="6" r="3.4" fill="#1d2b53"/><circle cx="19.5" cy="6.5" r="3.4" fill="#1d2b53"/><circle cx="24.5" cy="11" r="3.4" fill="#1d2b53"/></svg>Хвостик</a>
+  <div class="links"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакти</a></div>
+  <button class="btn cartbtn" id="openCart" type="button">Замовлення <b id="count">0</b></button>
+</div></nav>
+
+<style>
+.hero{background:var(--sun);color:#1d2b53;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p{font-size:19px;max-width:30em;margin:0 0 22px}
+.hero .txt{padding-bottom:clamp(28px,5vw,72px)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.alt{color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-weight:800;font-size:15px}
+.facts span{display:flex;align-items:center;gap:6px}.facts i{width:10px;height:10px;border-radius:50%;background:var(--coral);display:inline-block}
+.scene{display:block;width:100%;height:auto}
+.tail{transform-origin:388px 262px;animation:wag 1.4s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-14deg)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1>Все для собак і котів поруч із домом</h1>
+    <p>Корм, смаколики, іграшки й аксесуари. Обирай на сайті, а ми привеземо того ж дня по місту або відправимо Новою поштою.</p>
+    <div class="row"><a class="btn" href="#catalog">Перейти в каталог</a><a class="btn alt" href="#contacts">Як нас знайти</a></div>
+    <div class="facts"><span><i></i>Доставка від 2 годин</span><span><i></i>Оплата при отриманні</span><span><i></i>Безкоштовно від 1000 грн</span></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Пес і кіт біля миски з кормом">
+    <defs>
+      <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3e"/><stop offset="1" stop-color="#d9672a"/></linearGradient>
+      <linearGradient id="cat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5683"/><stop offset="1" stop-color="#2e3963"/></linearGradient>
+    </defs>
+    <circle cx="300" cy="190" r="230" fill="url(#glow)"/>
+    <rect x="0" y="360" width="600" height="60" fill="#1d2b53"/>
+    <rect x="0" y="352" width="600" height="12" fill="#ff5a5f"/>
+    <!-- dog -->
+    <ellipse cx="300" cy="356" rx="120" ry="12" fill="#00000022"/>
+    <path class="tail" d="M384 262 q46 -30 40 -86" stroke="#d9672a" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M210 352 q-10 -110 60 -130 h80 q60 10 50 130 z" fill="url(#fur)"/>
+    <rect x="228" y="300" width="30" height="56" rx="14" fill="#d9672a"/><rect x="330" y="300" width="30" height="56" rx="14" fill="#d9672a"/>
+    <ellipse cx="243" cy="352" rx="22" ry="9" fill="#fff3e6"/><ellipse cx="345" cy="352" rx="22" ry="9" fill="#fff3e6"/>
+    <path d="M262 240 q34 30 66 0 v40 q-33 24 -66 0z" fill="#fff3e6"/>
+    <circle cx="296" cy="168" r="70" fill="url(#fur)"/>
+    <path d="M232 128 q-36 18 -26 82 q24 4 40 -30z" fill="#a8471b"/><path d="M360 128 q36 18 26 82 q-24 4 -40 -30z" fill="#a8471b"/>
+    <ellipse cx="296" cy="196" rx="40" ry="30" fill="#fff3e6"/>
+    <circle cx="272" cy="158" r="8" fill="#1d2b53"/><circle cx="320" cy="158" r="8" fill="#1d2b53"/><circle cx="275" cy="155" r="2.5" fill="#fff"/><circle cx="323" cy="155" r="2.5" fill="#fff"/>
+    <ellipse cx="296" cy="184" rx="13" ry="9" fill="#1d2b53"/>
+    <path d="M282 200 q14 14 28 0" stroke="#1d2b53" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M290 206 q6 22 14 0z" fill="#ff5a5f"/>
+    <rect x="258" y="226" width="78" height="14" rx="7" fill="#ff5a5f"/><circle cx="297" cy="248" r="10" fill="#ffc93c" stroke="#1d2b53" stroke-width="3"/>
+    <!-- cat -->
+    <ellipse cx="490" cy="356" rx="62" ry="9" fill="#00000022"/>
+    <path d="M530 340 q50 -10 36 -70" stroke="#2e3963" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M440 354 q-6 -86 50 -96 q56 10 50 96z" fill="url(#cat)"/>
+    <circle cx="490" cy="232" r="42" fill="url(#cat)"/>
+    <path d="M454 212 l-6 -38 l30 20z" fill="#2e3963"/><path d="M526 212 l6 -38 l-30 20z" fill="#2e3963"/>
+    <path d="M458 206 l-3 -20 l14 10z" fill="#ff9aa0"/><path d="M522 206 l3 -20 l-14 10z" fill="#ff9aa0"/>
+    <ellipse cx="474" cy="230" rx="7" ry="9" fill="#ffc93c"/><ellipse cx="506" cy="230" rx="7" ry="9" fill="#ffc93c"/>
+    <rect x="472" y="224" width="4" height="13" rx="2" fill="#1d2b53"/><rect x="504" y="224" width="4" height="13" rx="2" fill="#1d2b53"/>
+    <path d="M486 246 h8 l-4 5z" fill="#ff9aa0"/>
+    <path d="M462 250 h-24 M462 256 h-22 M518 250 h24 M518 256 h22" stroke="#c9cee0" stroke-width="2"/>
+    <!-- bowl -->
+    <ellipse cx="120" cy="356" rx="70" ry="9" fill="#00000022"/>
+    <path d="M60 318 h120 l-14 38 h-92z" fill="#ff5a5f"/>
+    <ellipse cx="120" cy="318" rx="60" ry="12" fill="#ff7a7e"/>
+    <g fill="#a8471b"><circle cx="96" cy="312" r="9"/><circle cx="114" cy="306" r="9"/><circle cx="132" cy="311" r="9"/><circle cx="148" cy="314" r="8"/><circle cx="106" cy="300" r="8"/><circle cx="124" cy="297" r="8"/></g>
+    <path d="M70 336 h100" stroke="#ffffff66" stroke-width="3"/>
+    <!-- bone -->
+    <g transform="translate(40 120) rotate(-18)"><rect x="10" y="8" width="50" height="14" rx="7" fill="#fff"/><circle cx="10" cy="8" r="9" fill="#fff"/><circle cx="10" cy="22" r="9" fill="#fff"/><circle cx="60" cy="8" r="9" fill="#fff"/><circle cx="60" cy="22" r="9" fill="#fff"/></g>
+  </svg>
+</div></header>
+
+<style>
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:6px 0 22px}
+.filters button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.head input{min-height:46px;font:16px Nunito,sans-serif;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic svg{width:58%;height:auto}
+.tag{position:absolute;top:12px;left:12px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:18px;margin:0}
+.body p{margin:0;color:var(--mute);font-size:14px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-weight:900;font-size:21px;white-space:nowrap}.price s{font-weight:600;font-size:14px;color:var(--mute);margin-left:6px}
+.add{min-height:44px;padding:0 16px;font-size:15px}
+.add.in{background:var(--ink);color:var(--bg)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--mute)}
+</style>
+<section class="band" id="catalog"><div class="wrap">
+  <div class="head"><div><h2>Каталог</h2><p style="margin:0;color:var(--mute)">Товари та ціни умовні, для прикладу.</p></div>
+  <input id="q" type="search" placeholder="Пошук товару…" aria-label="Пошук товару"></div>
+  <div class="filters" id="filters" role="group" aria-label="Категорії"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.del{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.step{background:var(--card);border-radius:22px;padding:22px;border:2px solid var(--line)}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#1d2b53;font-size:20px;font-weight:900;margin-bottom:10px}
+.step h3{font-size:20px}.step p{margin:0;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:900}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}th,td{padding:12px 10px}}
+</style>
+<section class="band del" id="delivery"><div class="wrap">
+  <h2>Як замовити</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Обери товари</h3><p>Додай потрібне в замовлення прямо з каталогу.</p></div>
+    <div class="step"><b>2</b><h3>Надішли нам</h3><p>Скопіюй готовий текст замовлення та надішли в Telegram чи Instagram.</p></div>
+    <div class="step"><b>3</b><h3>Отримай</h3><p>Кур'єр по місту або Нова пошта. Оплата карткою чи готівкою при отриманні.</p></div>
+  </div>
+  <table><thead><tr><th>Спосіб</th><th>Термін</th><th>Ціна</th></tr></thead><tbody>
+    <tr><td>Кур'єр по місту</td><td>2–4 години</td><td>60 грн</td></tr>
+    <tr><td>Нова пошта</td><td>1–2 дні</td><td>за тарифом</td></tr>
+    <tr><td>Самовивіз</td><td>одразу</td><td>0 грн</td></tr>
+    <tr><td>Замовлення від 1000 грн</td><td>—</td><td>доставка 0 грн</td></tr>
+  </tbody></table>
+</div></section>
+
+<style>
+.contacts .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:14px}
+.info div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.info span{display:block;color:var(--mute);font-size:14px}.info strong{font-size:18px}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.map{border-radius:22px;overflow:hidden;min-height:300px;background:var(--soft)}
+.map svg{width:100%;height:100%;display:block}
+@media(max-width:760px){.contacts .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contacts" id="contacts"><div class="wrap">
+  <div class="info">
+    <h2>Контакти</h2>
+    <div><span>Адреса</span><strong>вул. Садова, 12 (приклад)</strong></div>
+    <div><span>Графік</span><strong>Пн–Сб 9:00–20:00, Нд 10:00–18:00</strong></div>
+    <div><span>Телефон</span><strong>+380 00 000 00 00</strong></div>
+    <div class="socials"><a class="btn" href="https://t.me/" rel="noopener">Telegram</a><a class="btn alt" href="https://instagram.com/" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="map" aria-label="Схема проїзду">
+    <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="360" fill="#e9eef7"/>
+      <g fill="#d4dcec"><rect x="20" y="20" width="160" height="110" rx="10"/><rect x="220" y="20" width="150" height="110" rx="10"/><rect x="410" y="20" width="170" height="110" rx="10"/><rect x="20" y="200" width="160" height="140" rx="10"/><rect x="410" y="200" width="170" height="140" rx="10"/></g>
+      <rect x="220" y="200" width="150" height="140" rx="10" fill="#bfe0b0"/>
+      <path d="M0 165 H600 M195 0 V360 M390 0 V360" stroke="#fff" stroke-width="26"/>
+      <text x="420" y="160" font-family="Nunito" font-weight="800" font-size="14" fill="#5b6584">вул. Садова</text>
+      <g transform="translate(300 120)"><path d="M0 40 C-26 10 -26 -30 0 -30 C26 -30 26 10 0 40z" fill="#ff5a5f"/><circle cy="-6" r="10" fill="#fff"/></g>
+      <rect x="250" y="70" width="100" height="22" rx="11" fill="#1d2b53"/><text x="300" y="86" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#fff">Хвостик</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--blue);color:#d7dcef;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© Хвостик · зоомагазин</span><span>Демо-сайт · дані вигадані</span></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#0b112999;z-index:10;display:none;justify-content:flex-end}
+.ov.open{display:flex}
+.panel{background:var(--bg);width:min(420px,100%);height:100%;display:flex;flex-direction:column;padding:20px;gap:12px;overflow:auto}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:20px;padding-top:6px}
+textarea{width:100%;min-height:150px;font:15px Nunito,sans-serif;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px}
+.note{font-size:14px;color:var(--mute);margin:0}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Замовлення"><div class="panel">
+  <div class="ph"><h2 style="margin:0;font-size:28px">Замовлення</h2><button class="x" id="close" type="button" aria-label="Закрити">×</button></div>
+  <div id="lines"></div>
+  <div class="total"><span>Разом</span><span id="sum">0 грн</span></div>
+  <p class="note" id="ship"></p>
+  <label for="msg" style="font-weight:800">Текст для надсилання</label>
+  <textarea id="msg" readonly></textarea>
+  <button class="btn" id="copy" type="button">Скопіювати замовлення</button>
+  <p class="note" id="copied" aria-live="polite"></p>
+</div></div>
+
+<script>
+{
+const P=[
+ {id:1,c:'dog',n:'Сухий корм для собак, 3 кг',d:'Ягня з рисом, для дорослих собак',p:649,o:749,i:'bag',bg:'#ffe3c2'},
+ {id:2,c:'cat',n:'Сухий корм для котів, 2 кг',d:'Курка, для стерилізованих',p:529,i:'bag',bg:'#dfe4f7'},
+ {id:3,c:'treat',n:'Смаколик «Кісточка», 5 шт',d:'Для чищення зубів',p:139,i:'bone',bg:'#fff1c4'},
+ {id:4,c:'toy',n:'М\'ячик-пищалка',d:'Гума, діаметр 7 см',p:119,i:'ball',bg:'#ffd6d7'},
+ {id:5,c:'cat',n:'Вологий корм для котів, 12 шт',d:'Пауч у соусі, 85 г',p:359,o:420,i:'can',bg:'#dfe4f7'},
+ {id:6,c:'acc',n:'Нашийник зі світловідбивачем',d:'Розміри S–XL',p:249,i:'collar',bg:'#d7f0ec'},
+ {id:7,c:'toy',n:'Вудочка для котів з пір\'ям',d:'Довжина 45 см',p:99,i:'feather',bg:'#ffd6d7'},
+ {id:8,c:'acc',n:'Миска на підставці',d:'Нержавіюча сталь, 0,7 л',p:289,i:'bowl',bg:'#d7f0ec'},
+ {id:9,c:'treat',n:'Ласощі для котів «Подушечки»',d:'З начинкою, 60 г',p:79,i:'treat',bg:'#fff1c4'},
+ {id:10,c:'dog',n:'Вологий корм для собак, 6 шт',d:'Яловичина, банка 400 г',p:399,i:'can',bg:'#ffe3c2'}
+];
+const C=[['all','Усі'],['dog','Собакам'],['cat','Котам'],['treat','Смаколики'],['toy','Іграшки'],['acc','Аксесуари']];
+const ICON={
+ bag:'<svg viewBox="0 0 100 100"><path d="M24 22h52l6 70H18z" fill="#ff5a5f"/><path d="M24 22l6-10h40l6 10z" fill="#d94449"/><circle cx="50" cy="56" r="16" fill="#fff"/><circle cx="50" cy="60" r="6" fill="#1d2b53"/><circle cx="42" cy="51" r="3" fill="#1d2b53"/><circle cx="50" cy="48" r="3" fill="#1d2b53"/><circle cx="58" cy="51" r="3" fill="#1d2b53"/></svg>',
+ bone:'<svg viewBox="0 0 100 100"><g transform="rotate(-30 50 50)"><rect x="22" y="42" width="56" height="16" rx="8" fill="#fff" stroke="#1d2b53" stroke-width="3"/><circle cx="22" cy="42" r="10" fill="#fff" stroke="#1d2b53" stroke-width="3"/><circle cx="22" cy="58" r="10" fill="#fff" stroke="#1d2b53" stroke-width="3"/><circle cx="78" cy="42" r="10" fill="#fff" stroke="#1d2b53" stroke-width="3"/><circle cx="78" cy="58" r="10" fill="#fff" stroke="#1d2b53" stroke-width="3"/></g></svg>',
+ ball:'<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="34" fill="#ffc93c"/><path d="M20 40q30 20 60 0M20 64q30-20 60 0" stroke="#fff" stroke-width="6" fill="none"/><ellipse cx="38" cy="36" rx="8" ry="5" fill="#fff8" /></svg>',
+ can:'<svg viewBox="0 0 100 100"><rect x="26" y="24" width="48" height="56" rx="6" fill="#4a5683"/><ellipse cx="50" cy="24" rx="24" ry="7" fill="#c9cee0"/><rect x="26" y="44" width="48" height="18" fill="#ffc93c"/><circle cx="50" cy="53" r="5" fill="#ff5a5f"/></svg>',
+ collar:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="46" rx="32" ry="20" fill="none" stroke="#1d2b53" stroke-width="10"/><ellipse cx="50" cy="46" rx="32" ry="20" fill="none" stroke="#ffc93c" stroke-width="3" stroke-dasharray="6 6"/><circle cx="50" cy="74" r="10" fill="#ff5a5f"/></svg>',
+ feather:'<svg viewBox="0 0 100 100"><path d="M18 84L64 30" stroke="#1d2b53" stroke-width="4"/><path d="M64 30q20-18 18 4q-6 18-22 14q-8-8 4-18z" fill="#ff5a5f"/><path d="M58 40q16-6 14 10q-12 10-20 0z" fill="#ffc93c"/></svg>',
+ bowl:'<svg viewBox="0 0 100 100"><path d="M16 48h68l-8 28H24z" fill="#c9cee0"/><ellipse cx="50" cy="48" rx="34" ry="8" fill="#e9eef7"/><rect x="30" y="76" width="40" height="8" rx="4" fill="#1d2b53"/></svg>',
+ treat:'<svg viewBox="0 0 100 100"><g fill="#d9672a"><rect x="20" y="40" width="26" height="22" rx="8"/><rect x="54" y="30" width="26" height="22" rx="8"/><rect x="44" y="58" width="26" height="22" rx="8"/></g><g fill="#fff6"><rect x="24" y="44" width="8" height="5" rx="2"/><rect x="58" y="34" width="8" height="5" rx="2"/><rect x="48" y="62" width="8" height="5" rx="2"/></g></svg>'
+};
+const $=s=>document.querySelector(s);
+let cat='all',q='',cart={};
+try{cart=JSON.parse(localStorage.getItem('hv-cart')||'{}')}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('hv-cart',JSON.stringify(cart))}catch(e){}};
+const fmt=n=>n.toLocaleString('uk-UA')+' грн';
+function renderFilters(){$('#filters').innerHTML=C.map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${t}</button>`).join('')}
+function renderGrid(){
+ const list=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(q));
+ $('#grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic" style="background:${p.bg}">${p.o?`<span class="tag">−${Math.round(100-p.p/p.o*100)}%</span>`:''}${ICON[p.i]}</div><div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="buy"><span class="price">${fmt(p.p)}${p.o?`<s>${fmt(p.o)}</s>`:''}</span><button type="button" class="btn add${cart[p.id]?' in':''}" data-add="${p.id}">${cart[p.id]?'В замовленні · '+cart[p.id]:'Додати'}</button></div></div></article>`).join(''):'<div class="empty">Нічого не знайшли. Спробуй іншу назву.</div>';
+}
+function renderCart(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ const n=ids.reduce((a,k)=>a+cart[k],0);$('#count').textContent=n;
+ let sum=0;
+ $('#lines').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);sum+=p.p*cart[k];return `<div class="line"><span>${p.n}</span><span class="qty"><button type="button" data-d="${k}" aria-label="Менше">−</button><b>${cart[k]}</b><button type="button" data-i="${k}" aria-label="Більше">+</button></span><b style="white-space:nowrap">${fmt(p.p*cart[k])}</b></div>`}).join(''):'<p class="note">Поки порожньо. Додай товари з каталогу.</p>';
+ $('#sum').textContent=fmt(sum);
+ $('#ship').textContent=sum===0?'':sum>=1000?'Доставка безкоштовна.':`До безкоштовної доставки ще ${fmt(1000-sum)}.`;
+ $('#msg').value=ids.length?'Вітаю! Хочу замовити:\n'+ids.map(k=>{const p=P.find(x=>x.id==k);return `• ${p.n} × ${cart[k]} = ${fmt(p.p*cart[k])}`}).join('\n')+`\nРазом: ${fmt(sum)}\n\nІм'я:\nТелефон:\nАдреса доставки:`:'';
+ save();
+}
+function all(){renderFilters();renderGrid();renderCart()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;renderFilters();renderGrid()}
+ else if(t.dataset.add){const id=t.dataset.add;cart[id]=(cart[id]||0)+1;renderGrid();renderCart()}
+ else if(t.dataset.i){cart[t.dataset.i]++;renderGrid();renderCart()}
+ else if(t.dataset.d){cart[t.dataset.d]--;if(cart[t.dataset.d]<=0)delete cart[t.dataset.d];renderGrid();renderCart()}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
+$('#openCart').addEventListener('click',()=>{$('#ov').classList.add('open');$('#close').focus()});
+$('#close').addEventListener('click',()=>$('#ov').classList.remove('open'));
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('open')});
+$('#copy').addEventListener('click',async()=>{
+ const v=$('#msg').value;if(!v){$('#copied').textContent='Спершу додай товари.';return}
+ try{await navigator.clipboard.writeText(v);$('#copied').textContent='Скопійовано. Встав у чат із магазином.'}
+ catch(err){$('#msg').select();$('#copied').textContent='Виділи текст вище та скопіюй вручну.'}
+});
+all();
+}
+</script>
+</body>
+</html>
